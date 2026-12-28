@@ -31,9 +31,9 @@ network_connections:
     controller: bridge0
     port_type: bridge
 
-  - name: enp5s0f0np0
+  - name: bridge1
     state: up
-    type: ethernet
+    type: bridge
     autoconnect: true
     autoconnect_retries: 2
     #interface_name: enp5s0f0
@@ -47,3 +47,9 @@ network_connections:
           prefix:  26
           gateway: 192.168.2.1
 
+  - name: enp5s0f0np0
+    state: up
+    type: ethernet
+    interface_name: enp5s0f0np0
+    controller: bridge1
+    port_type: bridge

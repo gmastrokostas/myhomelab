@@ -77,7 +77,7 @@ boot_payload = {
 # Apply to the default system path
 client.patch("/redfish/v1/Systems/1/", body=boot_payload)
 
-subprocess.run([">~/.ssh/known_hosts"], check=True)
+#subprocess.run([">/home/seeker/.ssh/known_hosts"], check=True)
 subprocess.run(["/home/seeker/stash/git_projects/scripts/bash_linux_admin/power_off_on_servers/shutdown_servers.sh"], check=True)
 time.sleep(20)
 subprocess.run(["/home/seeker/stash/git_projects/scripts/bash_linux_admin/power_off_on_servers/ilo_poweup_all.sh"], check=True)
