@@ -1,0 +1,31 @@
+---
+mlnx_pci_slot: "0000:03:00.0"
+network_provider: nm
+network_connections:
+  # Create one ethernet profile and activate it.
+  # The profile uses automatic IP addressing
+  # and is tied to the interface by MAC address.
+  #
+  - name: enp5s0
+    state: up
+    type: ethernet
+    autoconnect: true
+    autoconnect_retries: 2
+    ip:
+      dns:
+        - 192.168.0.90
+        - 192.168.0.1
+      dns_search:
+        - koukla.lol
+        - cluster.lol
+      ipv4_ignore_auto_dns: true
+      address:
+        - "192.168.0.186/24"
+      gateway4: 192.168.0.1
+      #route:
+      #  - network: 0.0.0.0
+      #    prefix: 0
+      #    gateway: 192.168.0.1
+      #  - network: 192.168.0.0
+      #    prefix: 24
+      #    gateway: 192.168.0.1
